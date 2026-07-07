@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Pablo Contreras López, desarrollador backend y full-stack junior especializado en Laravel, Spring Boot y MySQL. Granada, España.">
+  <meta name="author" content="Pablo Contreras López">
+  <meta name="keywords" content="Pablo Contreras López, backend developer, full-stack, Laravel, Spring Boot, PHP, Java, Granada, junior developer">
+  <title>Pablo Contreras López · Backend / Full-Stack Developer · Granada</title>
+  <link rel="canonical" href="https://pablosky2806.github.io/porfolio/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Pablo Contreras López · Backend / Full-Stack Developer">
+  <meta property="og:description" content="Laravel · Spring Boot · MySQL · Granada, España">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pablosky2806.github.io/porfolio/">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pablo Contreras López · Backend Developer">
+  <meta name="twitter:description" content="Laravel · Spring Boot · MySQL · Granada">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pablo Contreras López",
+    "jobTitle": "Backend / Full-Stack Developer",
+    "url": "https://pablosky2806.github.io/porfolio/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Granada",
+      "addressCountry": "ES"
+    },
+    "sameAs": [
+      "https://github.com/Pablosky2806",
+      "https://www.linkedin.com/in/pablo-contreras-lopez"
+    ],
+    "knowsAbout": ["Laravel", "Spring Boot", "PHP", "Java", "MySQL", "Docker"]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #0a0e0a;
+      --bg-terminal: #0d120d;
+      --bg-titlebar: #1a1f1a;
+      --green-bright: #00cc44;
+      --green-text: #00aa33;
+      --green-muted: #5a8a5a;
+      --green-hover: #52ff7a;
+      --green-surface: rgba(0, 204, 68, 0.08);
+      --border: #1f2f1f;
+      --red: #ff5f57;
+      --yellow: #febc2e;
+      --green-dot: #28c840;
+      --page-gap: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--green-text);
+      background-color: var(--bg-page);
+      min-height: 100%;
+      height: 100vh;
+      padding: var(--page-gap);
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 999;
+      padding: 8px 16px;
+      background: var(--green-bright);
+      color: var(--bg-page);
+      font-size: 14px;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .terminal {
+      width: 100%;
+      height: calc(100vh - var(--page-gap) * 2);
+      max-width: none;
+      background-color: var(--bg-terminal);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow:
+        0 0 0 1px rgba(0, 204, 68, 0.04),
+        0 8px 32px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .terminal__titlebar {
+      display: grid;
+      grid-template-columns: 72px 1fr 120px;
+      align-items: center;
+      flex-shrink: 0;
+      background-color: var(--bg-titlebar);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal__dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .terminal__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .terminal__dot--red { background-color: var(--red); }
+    .terminal__dot--yellow { background-color: var(--yellow); }
+    .terminal__dot--green { background-color: var(--green-dot); }
+
+    .terminal__title {
+      text-align: center;
+      font-size: 13px;
+      color: var(--green-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .terminal__user {
+      text-align: right;
+      font-size: 13px;
+      color: var(--green-muted);
+      white-space: nowrap;
+    }
+
+    .terminal__body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 40px clamp(24px, 5vw, 72px) 56px;
+      scrollbar-color: var(--border) transparent;
+      scrollbar-width: thin;
+    }
+
+    .terminal__body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .terminal__body::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    .typewriter {
+      margin-bottom: 28px;
+      min-height: 3.6em;
+    }
+
+    .typewriter__line {
+      color: var(--green-text);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .js .typewriter__line {
+      opacity: 0;
+    }
+
+    .js .typewriter__line.is-visible {
+      opacity: 1;
+    }
+
+    .js .hero__content {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .js .hero__content.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .typewriter__cursor {
+      display: none;
+      width: 8px;
+      height: 1em;
+      background-color: var(--green-bright);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: blink-cursor 1s step-end infinite;
+    }
+
+    .js .typewriter__cursor {
+      display: inline-block;
+    }
+
+    .typewriter__cursor.is-hidden {
+      display: none;
+    }
+
+    @keyframes blink-cursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typewriter__cursor {
+        animation: none;
+      }
+    }
+
+    .hero__name {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 500;
+      color: var(--green-bright);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__role {
+      font-size: 16px;
+      color: var(--green-text);
+      margin-bottom: 20px;
+    }
+
+    .hero__contact-quick {
+      font-size: 13px;
+      color: var(--green-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero__contact-quick a {
+      color: var(--green-bright);
+      transition: color 150ms ease;
+    }
+
+    .hero__contact-quick a:hover {
+      color: var(--green-hover);
+    }
+
+    .hero__contact-sep {
+      margin: 0 8px;
+      color: var(--border);
+    }
+
+    .hero__divider,
+    .section-divider {
+      color: var(--green-muted);
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero__bio {
+      font-size: 14px;
+      color: var(--green-muted);
+      max-width: 62ch;
+      margin-bottom: 28px;
+      line-height: 1.85;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--green-bright);
+      background-color: transparent;
+      border: 1px solid var(--green-text);
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn:hover {
+      background-color: var(--green-surface);
+      border-color: var(--green-bright);
+    }
+
+    .btn:focus-visible,
+    .nav-cmd__link:focus-visible,
+    .project__link:focus-visible,
+    .contact__links a:focus-visible,
+    .hero__contact-quick a:focus-visible,
+    .form-row input:focus-visible,
+    .form-row textarea:focus-visible {
+      outline: 2px solid var(--green-bright);
+      outline-offset: 2px;
+    }
+
+    .btn--sm {
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+
+    .btn--full {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .nav-cmd {
+      font-size: 14px;
+      color: var(--green-text);
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+
+    .nav-cmd__link {
+      color: var(--green-bright);
+      transition: color 150ms ease;
+    }
+
+    .nav-cmd__link:hover {
+      color: var(--green-hover);
+    }
+
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-divider {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 64px;
+    }
+
+    .about__block {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .about__block p {
+      margin-bottom: 10px;
+    }
+
+    .about__label {
+      color: var(--green-bright);
+    }
+
+    .about__data-line {
+      color: var(--green-text);
+    }
+
+    .about__dots {
+      color: var(--green-muted);
+    }
+
+    .stack__groups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .stack__group-label {
+      color: var(--green-bright);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .stack__group-note {
+      font-size: 12px;
+      color: var(--green-muted);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .stack__badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 13px;
+      color: var(--green-text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+    }
+
+    .badge::before {
+      content: '> ';
+      color: var(--green-muted);
+    }
+
+    .projects__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project {
+      border: 1px solid var(--border);
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project--featured {
+      grid-column: 1 / -1;
+    }
+
+    .project__top {
+      color: var(--green-bright);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project__status {
+      font-size: 11px;
+      color: var(--green-muted);
+    }
+
+    .project__status--live {
+      color: var(--green-bright);
+    }
+
+    .project__preview {
+      margin: 0 0 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+    }
+
+    .project__preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .project__preview figcaption {
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--green-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .project__desc {
+      color: var(--green-text);
+      margin-bottom: 8px;
+    }
+
+    .project__impact {
+      color: var(--green-muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .project__stack {
+      color: var(--green-muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .project__bottom {
+      color: var(--green-muted);
+      margin-top: auto;
+    }
+
+    .experience__item {
+      margin-bottom: 28px;
+    }
+
+    .experience__header {
+      color: var(--green-bright);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .experience__detail {
+      color: var(--green-text);
+      padding-left: 16px;
+      font-size: 13px;
+      max-width: 72ch;
+    }
+
+    .contact__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .form-row {
+      margin-bottom: 16px;
+    }
+
+    .form-row label {
+      display: block;
+      color: var(--green-text);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .form-row input,
+    .form-row textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--green-bright);
+      background-color: var(--bg-terminal);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .form-row textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row input:focus,
+    .form-row textarea:focus {
+      border-color: var(--green-bright);
+    }
+
+    .contact__links {
+      line-height: 2.2;
+      font-size: 14px;
+    }
+
+    .contact__links a {
+      color: var(--green-bright);
+      transition: color 150ms ease;
+    }
+
+    .contact__links a:hover {
+      color: var(--green-hover);
+    }
+
+    .contact__links p:first-child {
+      color: var(--green-muted);
+      margin-bottom: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--green-muted);
+    }
+
+    .footer__divider {
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .stack__groups {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .projects__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project--featured {
+        grid-column: 1 / -1;
+      }
+
+      .contact__layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --page-gap: 0px;
+      }
+
+      body {
+        font-size: 13px;
+      }
+
+      .terminal {
+        height: 100vh;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+      }
+
+      .terminal__titlebar {
+        grid-template-columns: 72px 1fr auto;
+      }
+
+      .terminal__body {
+        padding: 28px 20px 40px;
+      }
+
+      .hero__role {
+        font-size: 14px;
+      }
+
+      .about__grid,
+      .stack__groups,
+      .projects__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project--featured {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <script>document.documentElement.classList.add('js');</script>
+
+  <div class="terminal">
+    <header class="terminal__titlebar">
+      <div class="terminal__dots" aria-hidden="true">
+        <span class="terminal__dot terminal__dot--red"></span>
+        <span class="terminal__dot terminal__dot--yellow"></span>
+        <span class="terminal__dot terminal__dot--green"></span>
+      </div>
+      <span class="terminal__title">bash — index.html</span>
+      <span class="terminal__user">pablo — tty1</span>
+    </header>
+
+    <main class="terminal__body" id="contenido-principal">
+
+      <section class="hero" id="inicio">
+        <div class="typewriter" id="typewriter" aria-hidden="true">
+          <div class="typewriter__line">&gt; Cargando perfil: Laravel · Spring Boot · MySQL... OK</div>
+          <div class="typewriter__line">&gt; Perfil listo.</div>
+          <span class="typewriter__cursor" id="typewriter-cursor" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero__content" id="hero-content">
+          <h1 class="hero__name">Pablo Contreras López</h1>
+          <p class="hero__role">Backend / Full-Stack Junior · Laravel · Spring Boot · Granada</p>
+
+          <p class="hero__contact-quick">
+            <a href="mailto:pablocontreraslopez48@gmail.com">&gt; pablocontreraslopez48@gmail.com</a>
+            <span class="hero__contact-sep">·</span>
+            <a href="https://github.com/Pablosky2806" target="_blank" rel="noopener noreferrer">&gt; GitHub</a>
+            <span class="hero__contact-sep">·</span>
+            <a href="https://www.linkedin.com/in/pablo-contreras-lopez" target="_blank" rel="noopener noreferrer">&gt; LinkedIn</a>
+          </p>
+
+          <p class="hero__divider">────────────────────────────────────────────────────────────────</p>
+
+          <p class="hero__bio">
+            Desarrollador web especializado en backend con PHP (Laravel) y Java (Spring Boot).<br>
+            He implementado un sistema de tickets en producción durante mis prácticas en empresa.<br>
+            Disponible para posiciones junior: APIs, modelado de datos y lógica de negocio.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#proyectos" class="btn">&gt; [Ver proyectos]</a>
+            <a href="pablo-cv.pdf" class="btn" download>&gt; [Descargar CV]</a>
+          </div>
+        </div>
+      </section>
+
+      <nav class="nav-cmd" aria-label="Navegación principal">
+        $ goto:
+        <a href="#sobre-mi" class="nav-cmd__link">[sobre-mí]</a>
+        <a href="#stack" class="nav-cmd__link">[stack]</a>
+        <a href="#proyectos" class="nav-cmd__link">[proyectos]</a>
+        <a href="#experiencia" class="nav-cmd__link">[experiencia]</a>
+        <a href="#contacto" class="nav-cmd__link">[contacto]</a>
+      </nav>
+
+      <section class="section" id="sobre-mi" aria-labelledby="heading-sobre-mi">
+        <h2 class="section-divider" id="heading-sobre-mi">────────── $ cat sobre-mi.txt ──────────</h2>
+        <div class="about__grid">
+          <div class="about__block">
+            <p><span class="about__label">Perfil:</span> Backend / Full-Stack con base sólida en Laravel y Spring Boot. Experiencia práctica en autenticación, modelado relacional y lógica de negocio en entorno real (prácticas DAW, 2024).</p>
+            <p><span class="about__label">Formación:</span> CFGS Desarrollo de Aplicaciones Web (2024).</p>
+            <p><span class="about__label">Idiomas:</span> Español nativo · Inglés B2 (documentación técnica y comunicación profesional).</p>
+          </div>
+          <div class="about__block">
+            <p class="about__data-line">Ubicación <span class="about__dots">......</span> Granada, España</p>
+            <p class="about__data-line">Disponibilidad <span class="about__dots">......</span> Inmediata · presencial / remoto</p>
+            <p class="about__data-line">Stack principal <span class="about__dots">......</span> Laravel · Spring Boot · MySQL</p>
+            <p class="about__data-line">Proyecto clave <span class="about__dots">......</span> HelpDesk (producción)</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="stack" aria-labelledby="heading-stack">
+        <h2 class="section-divider" id="heading-stack">────────── $ ls skills/ ──────────</h2>
+        <div class="stack__groups">
+          <div class="stack__group">
+            <p class="stack__group-label">[Backend]</p>
+            <p class="stack__group-note">Usado en HelpDesk (producción) y MovieLog</p>
+            <div class="stack__badges">
+              <span class="badge">PHP</span>
+              <span class="badge">Laravel</span>
+              <span class="badge">Java</span>
+              <span class="badge">Spring Boot</span>
+            </div>
+          </div>
+          <div class="stack__group">
+            <p class="stack__group-label">[Frontend]</p>
+            <p class="stack__group-note">Interfaces en Blade y componentes Vue.js</p>
+            <div class="stack__badges">
+              <span class="badge">Vue.js</span>
+              <span class="badge">Blade</span>
+              <span class="badge">HTML/CSS</span>
+              <span class="badge">JavaScript</span>
+            </div>
+          </div>
+          <div class="stack__group">
+            <p class="stack__group-label">[Infraestructura]</p>
+            <p class="stack__group-note">Docker y Redis en LaraShop</p>
+            <div class="stack__badges">
+              <span class="badge">MySQL</span>
+              <span class="badge">Redis</span>
+              <span class="badge">Docker</span>
+              <span class="badge">Git</span>
+              <span class="badge">GitHub</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="proyectos" aria-labelledby="heading-proyectos">
+        <h2 class="section-divider" id="heading-proyectos">────────── $ ls proyectos/ ──────────</h2>
+        <div class="projects__grid">
+
+          <article class="project project--featured">
+            <div class="project__top">
+              <span>┌ HelpDesk ───────────────</span>
+              <span class="project__status project__status--live">[EN PRODUCCIÓN] ┐</span>
+            </div>
+            <figure class="project__preview">
+              <img
+                src="assets/helpdesk-preview.svg"
+                alt="Vista del panel de administración de HelpDesk con listado de tickets"
+                width="800"
+                height="450"
+                loading="eager"
+              >
+              <figcaption>&gt; preview --screenshot helpdesk.png</figcaption>
+            </figure>
+            <p class="project__desc">Plataforma de gestión de incidencias con roles, asignación de tickets y panel administrativo.</p>
+            <p class="project__impact">Impacto: desplegada en producción · TFG DAW 2024</p>
+            <p class="project__stack">Stack: Laravel · Blade · MySQL · Firebase · PHPUnit</p>
+            <div class="project__actions">
+              <a href="https://github.com/Pablosky2806/Helpdesk" class="btn btn--sm" target="_blank" rel="noopener noreferrer">&gt; [GitHub]</a>
+            </div>
+            <p class="project__bottom">└─────────────────────────────────────────-┘</p>
+          </article>
+
+          <article class="project">
+            <div class="project__top">
+              <span>┌ LaraShop ───────────────</span>
+              <span class="project__status">[EN DESARROLLO] ┐</span>
+            </div>
+            <p class="project__desc">E-commerce con catálogo, carrito persistente e integración de pagos con Stripe.</p>
+            <p class="project__impact">Backend Laravel 11 con Redis para sesiones y contenedor Docker</p>
+            <p class="project__stack">Stack: Laravel 11 · MySQL · Redis · Docker</p>
+            <div class="project__actions">
+              <a href="https://github.com/Pablosky2806/laraShop" class="btn btn--sm" target="_blank" rel="noopener noreferrer">&gt; [GitHub]</a>
+            </div>
+            <p class="project__bottom">└─────────────────────────────────────────-┘</p>
+          </article>
+
+          <article class="project">
+            <div class="project__top">
+              <span>┌ MovieLog ───────────────</span>
+              <span class="project__status">[EN DESARROLLO] ┐</span>
+            </div>
+            <p class="project__desc">API REST con Spring Boot 3: búsqueda de películas, valoraciones y persistencia en MySQL.</p>
+            <p class="project__impact">Integración con OMDB API · arquitectura Controller → Service → Repository</p>
+            <p class="project__stack">Stack: Spring Boot 3 · Java 21 · MySQL</p>
+            <div class="project__actions">
+              <a href="https://github.com/Pablosky2806/movielog" class="btn btn--sm" target="_blank" rel="noopener noreferrer">&gt; [GitHub]</a>
+            </div>
+            <p class="project__bottom">└─────────────────────────────────────────-┘</p>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="section" id="experiencia" aria-labelledby="heading-experiencia">
+        <h2 class="section-divider" id="heading-experiencia">────────── $ cat historial.log ──────────</h2>
+        <div class="experience__list">
+          <div class="experience__item">
+            <p class="experience__header">[2024] Troflex · Prácticas DAW</p>
+            <p class="experience__detail">Desarrollo de módulo de tickets: modelado MySQL, autenticación de usuarios, CRUD y reglas de negocio en Laravel. Sistema desplegado y en uso interno.</p>
+          </div>
+          <div class="experience__item">
+            <p class="experience__header">[2024] GES Formación · Prácticas</p>
+            <p class="experience__detail">Implementación de funcionalidades backend en plataforma Laravel: endpoints, validaciones y consultas a base de datos para módulos de la plataforma formativa.</p>
+          </div>
+          <div class="experience__item">
+            <p class="experience__header">[2023] Insytec · Soporte Técnico</p>
+            <p class="experience__detail">Mantenimiento de equipos y sistemas informáticos. Base de diagnóstico y resolución de incidencias que complementa mi perfil técnico.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contacto" aria-labelledby="heading-contacto">
+        <h2 class="section-divider" id="heading-contacto">────────── $ ping pablo ──────────</h2>
+        <div class="contact__layout">
+          <form class="contact__form" action="https://formspree.io/f/mlgyajzb" method="POST">
+            <div class="form-row">
+              <label for="name">&gt; nombre:</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div class="form-row">
+              <label for="email">&gt; email:</label>
+              <input type="email" id="email" name="email" required autocomplete="email">
+            </div>
+            <div class="form-row">
+              <label for="message">&gt; mensaje:</label>
+              <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--full">&gt; [Enviar mensaje]</button>
+          </form>
+          <div class="contact__links">
+            <p>&gt; Contacto directo:</p>
+            <p>&gt; <a href="mailto:pablocontreraslopez48@gmail.com">pablocontreraslopez48@gmail.com</a></p>
+            <p>&gt; <a href="https://github.com/Pablosky2806" target="_blank" rel="noopener noreferrer">github.com/Pablosky2806</a></p>
+            <p>&gt; <a href="https://www.linkedin.com/in/pablo-contreras-lopez" target="_blank" rel="noopener noreferrer">linkedin.com/in/pablo-contreras-lopez</a></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="footer__divider">────────────────────────────────────────────────────────────────</p>
+        <p>pablo@dev:~$ logout · © 2026 Pablo Contreras López</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var lines = document.querySelectorAll('.typewriter__line');
+      var cursor = document.getElementById('typewriter-cursor');
+      var heroContent = document.getElementById('hero-content');
+      var typewriter = document.getElementById('typewriter');
+      var scroller = document.querySelector('.terminal__body');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var delay = 300;
+      var index = 0;
+
+      function revealHero() {
+        lines.forEach(function (line) {
+          line.classList.add('is-visible');
+        });
+        if (cursor) cursor.classList.add('is-hidden');
+        if (heroContent) heroContent.classList.add('is-visible');
+        if (typewriter) typewriter.setAttribute('aria-hidden', 'true');
+      }
+
+      function showNextLine() {
+        if (index >= lines.length) {
+          revealHero();
+          return;
+        }
+        lines[index].classList.add('is-visible');
+        index++;
+        setTimeout(showNextLine, delay);
+      }
+
+      if (reducedMotion) {
+        revealHero();
+      } else {
+        lines.forEach(function (line) {
+          line.classList.remove('is-visible');
+        });
+        setTimeout(showNextLine, 150);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var id = this.getAttribute('href').slice(1);
+          var target = document.getElementById(id);
+          if (!target || !scroller) return;
+          e.preventDefault();
+          var offset = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 24;
+          scroller.scrollTo({
+            top: offset,
+            behavior: reducedMotion ? 'auto' : 'smooth'
+          });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
